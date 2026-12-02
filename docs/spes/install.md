@@ -14,6 +14,26 @@ Backup **all important data** to an external source before proceeding. This proc
 Inside AOSP recovery, use the **Volume Up/Down** buttons to navigate through options and the **Power Button** to select/confirm.
 :::
 
+### Prerequisite: Install Android Platform Tools
+
+Run the command below for your operating system before following the instructions (or download directly from [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)):
+
+::: code-group
+
+```sh [Windows]
+winget install -e --id Google.PlatformTools
+```
+
+```sh [macOS]
+brew install android-platform-tools
+```
+
+```sh [Linux]
+sudo apt install android-sdk-platform-tools
+```
+
+:::
+
 ---
 
 ## Clean Flash
