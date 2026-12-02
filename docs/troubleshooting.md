@@ -26,7 +26,7 @@ This indicates recovery failed to verify or execute the installation script with
 
 ## Support Resources
 
-If the above steps do not resolve your issue, join our community on [Telegram](https://t.me/Mayuresh_Releases). When asking for assistance, always provide:
+If the above steps do not resolve your issue, join our community on [Telegram](https://t.me/team_buildbotchat). When asking for assistance, always provide:
 
 - Device model and codename (`stone` / `spes`)
 - ROM name and version

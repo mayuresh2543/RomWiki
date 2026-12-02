@@ -28,7 +28,7 @@
 - **Fastboot**: With the device powered off, hold `Volume Down` + `Power`. Keep holding both buttons until the word `FASTBOOT` appears on the screen, then release.
 
 ## Find help online
-You can find assistance with Custom ROMs on [our Telegram chat](https://t.me/Mayuresh_Releases).
+You can find assistance with Custom ROMs on [our Telegram chat](https://t.me/team_buildbotchat).
 
 ## Report a bug
 If you'd like to report a bug, follow the instructions [here](troubleshooting.md).
