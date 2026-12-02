@@ -111,7 +111,9 @@ pre {
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
-  padding: 0.15rem 0.5rem;
+  padding: 0.2rem 0.55rem;
+  word-break: break-all;
+  text-align: left;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease;
 }

@@ -36,13 +36,6 @@ const isLineage = computed(() => {
 
 const resolvedInstallUrl = computed(() => withBase(props.installUrl))
 
-const shortChecksum = computed(() => {
-  if (!checksum.value) return ''
-  return checksum.value.length > 16
-    ? `${checksum.value.slice(0, 8)}…${checksum.value.slice(-8)}`
-    : checksum.value
-})
-
 onMounted(async () => {
   try {
     const response = await fetch(props.jsonUrl)
@@ -86,6 +79,9 @@ onMounted(async () => {
     } else if (fileInfo.md5 || build.md5) {
       checksumLabel.value = 'MD5'
       checksum.value = fileInfo.md5 || build.md5
+    } else if (build.payload && build.payload[0] && build.payload[0].FILE_HASH) {
+      checksumLabel.value = 'File Hash'
+      checksum.value = build.payload[0].FILE_HASH
     } else if (fileInfo.id || build.id) {
       checksumLabel.value = 'Build ID'
       checksum.value = fileInfo.id || build.id
@@ -190,10 +186,10 @@ async function toggleChangelog() {
           <button
             class="checksum-copy-btn"
             type="button"
-            :title="checksum"
+            title="Click to copy"
             @click="copyChecksum"
           >
-            <span>{{ copiedChecksum ? 'Copied!' : shortChecksum }}</span>
+            <span>{{ copiedChecksum ? 'Copied!' : checksum }}</span>
           </button>
         </div>
       </div>

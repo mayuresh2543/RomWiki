@@ -1,7 +1,5 @@
 # Downloads — Redmi Note 12 5G / POCO X5 5G <Badge type="info" text="stone" />
 
-Direct build manifests and package downloads. Build information is fetched live from official release manifests.
-
 <LiveRomCard
   title="Lineage OS 24.0"
   subtitle="Android 17 | Unofficial"
