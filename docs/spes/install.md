@@ -2,15 +2,17 @@
 
 ## Before You Begin
 
-!!! warning "Data Erasure"
-    Backup **all important data** to an external source before proceeding. This process will completely erase your internal storage.
+::: warning Data Erasure
+Backup **all important data** to an external source before proceeding. This process will completely erase your internal storage.
+:::
 
 - A **clean flash** is mandatory if you're switching from another ROM or stock MIUI/HyperOS.
 - You **must be on the latest firmware** available for your device and region. Flash it manually if needed before proceeding.
 - **Recommended Recovery:** Use **AOSP recovery**.
 
-!!! note "Recovery Navigation"
-    Inside AOSP recovery, use the **Volume Up/Down** buttons to navigate through options and the **Power Button** to select/confirm.
+::: info Recovery Navigation
+Inside AOSP recovery, use the **Volume Up/Down** buttons to navigate through options and the **Power Button** to select/confirm.
+:::
 
 ---
 

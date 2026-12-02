@@ -1,0 +1,297 @@
+/* ==========================================================================
+   ROMWIKI — VitePress Theme Customization (aosp.angxddeep.com Style)
+   ========================================================================== */
+
+:root {
+  --vp-font-family-base: "Google Sans", "Google Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --vp-c-brand-1: #2563eb;
+  --vp-c-brand-2: #1d4ed8;
+  --vp-c-brand-3: #1e40af;
+  --vp-c-brand-soft: rgba(37, 99, 235, 0.12);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #1d4ed8 20%, #2563eb 50%, #38bdf8);
+}
+
+:root.dark {
+  --vp-c-brand-1: #3b82f6;
+  --vp-c-brand-2: #60a5fa;
+  --vp-c-brand-3: #2563eb;
+  --vp-c-brand-soft: rgba(59, 130, 246, 0.16);
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #60a5fa 20%, #3b82f6 50%, #93c5fd);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--vp-font-family-mono) !important;
+}
+
+.vp-doc img {
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   Live ROM Cards & Action Buttons
+   ========================================================================== */
+.live-rom-card {
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  margin: 1rem 0;
+  transition: border-color 0.2s ease;
+}
+
+.live-rom-card:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.live-rom-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.live-rom-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.live-rom-card-subtitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 0.15rem 0.65rem;
+  border-radius: 9999px;
+}
+
+.live-rom-card-info-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 0.4rem 0 0.9rem;
+  flex-wrap: wrap;
+}
+
+.live-rom-card-info-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.live-rom-card-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vp-c-text-2);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.live-rom-card-filename {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.84rem;
+  color: var(--vp-c-text-1);
+  word-break: break-all;
+}
+
+.live-rom-card-value {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.live-rom-card-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.changelog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: var(--vp-font-family-base);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: 0.65rem;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.changelog-btn.brand {
+  background-color: var(--vp-c-brand-3);
+  border: 1px solid var(--vp-c-brand-3);
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
+}
+
+.changelog-btn.brand:hover {
+  background-color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.changelog-btn.alt {
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-1) !important;
+}
+
+.changelog-btn.alt:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1) !important;
+  transform: translateY(-1px);
+}
+
+.dynamic-view-container {
+  margin-top: 0.9rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: var(--vp-c-text-1);
+}
+
+.dynamic-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.dynamic-view-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--vp-c-text-2);
+}
+
+.shimmer {
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgba(128, 128, 128, 0.08) 50%,
+    transparent 60%
+  ) var(--vp-c-bg);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.live-rom-card-loader {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--vp-c-divider);
+  border-bottom-color: var(--vp-c-brand-1);
+  border-radius: 50%;
+  animation: rotation 0.8s linear infinite;
+  margin-left: auto;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Device Overview Grid */
+.rom-device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.rom-device-card {
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rom-device-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+}
+
+.rom-device-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.rom-device-card__codename {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.82rem;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.rom-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.rom-device-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.75rem;
+}
+
+.rom-device-card__roms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.rom-device-card__rom-pill {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.74rem;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.rom-device-card__links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  flex-wrap: wrap;
+}

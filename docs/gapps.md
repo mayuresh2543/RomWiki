@@ -8,8 +8,9 @@ If you are downloading a "Vanilla" build (without GApps), we highly recommend us
 
 ### MindTheGapps
 
-!!! tip "LineageOS Recommendation"
-    MindTheGapps is the officially recommended GApps package for LineageOS.
+::: tip LineageOS Recommendation
+MindTheGapps is the officially recommended GApps package for LineageOS.
+:::
 
 Choose the package that exactly matches the Android version of the ROM you are installing:
 
@@ -32,5 +33,6 @@ Choose the package that exactly matches the Android version of the ROM you are i
 4. Reboot system:
    `Reboot system now`
 
-!!! warning "Do Not Flash on GApps-Included ROMs"
-    Do **not** flash GApps if the ROM specifies it already includes them (such as **YAAP** or any build with pre-included GApps). Doing so will cause bootloops.
+::: warning Do Not Flash on GApps-Included ROMs
+Do **not** flash GApps if the ROM specifies it already includes them (such as **YAAP** or any build with pre-included GApps). Doing so will cause bootloops.
+:::
