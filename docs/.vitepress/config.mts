@@ -46,19 +46,26 @@ export default defineConfig({
         ]
       },
       {
-        text: 'Redmi Note 12 5G / POCO X5 5G (stone)',
+        text: 'Devices',
         items: [
-          { text: 'Device Info', link: '/stone' },
-          { text: 'Downloads', link: '/stone_downloads' },
-          { text: 'Installation', link: '/stone/install' }
-        ]
-      },
-      {
-        text: 'Redmi Note 11 (spes)',
-        items: [
-          { text: 'Device Info', link: '/spes' },
-          { text: 'Downloads', link: '/spes_downloads' },
-          { text: 'Installation', link: '/spes/install' }
+          {
+            text: 'Redmi Note 12 5G / POCO X5 5G (stone)',
+            collapsed: true,
+            items: [
+              { text: 'Device Info', link: '/stone' },
+              { text: 'Downloads', link: '/stone_downloads' },
+              { text: 'Installation', link: '/stone/install' }
+            ]
+          },
+          {
+            text: 'Redmi Note 11 (spes)',
+            collapsed: true,
+            items: [
+              { text: 'Device Info', link: '/spes' },
+              { text: 'Downloads', link: '/spes_downloads' },
+              { text: 'Installation', link: '/spes/install' }
+            ]
+          }
         ]
       },
       {
