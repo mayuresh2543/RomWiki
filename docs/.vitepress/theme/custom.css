@@ -101,9 +101,33 @@ pre {
   background: rgba(251, 191, 36, 0.14);
 }
 
+.live-rom-card-checksum-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.9rem;
+}
+
+.live-rom-card-label-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.checksum-copied-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 0.05rem 0.45rem;
+  border-radius: 9999px;
+}
+
 .checksum-copy-btn {
   display: inline-flex;
   align-items: center;
+  width: fit-content;
+  max-width: 100%;
   font-family: var(--vp-font-family-mono);
   font-size: 0.78rem;
   font-weight: 500;
@@ -111,7 +135,7 @@ pre {
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
-  padding: 0.2rem 0.55rem;
+  padding: 0.25rem 0.6rem;
   word-break: break-all;
   text-align: left;
   cursor: pointer;

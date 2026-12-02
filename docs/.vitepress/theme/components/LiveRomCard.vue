@@ -21,7 +21,7 @@ const sizeMB = ref('Unknown')
 const version = ref('N/A')
 const buildDate = ref('')
 const checksum = ref('')
-const checksumLabel = ref('Checksum')
+const checksumLabel = ref('SHA-256')
 const copiedChecksum = ref(false)
 const downloadUrl = ref('')
 const bootUrl = ref('')
@@ -35,6 +35,19 @@ const isLineage = computed(() => {
 })
 
 const resolvedInstallUrl = computed(() => withBase(props.installUrl))
+
+function base64ToHex(b64: string): string {
+  try {
+    const raw = atob(b64)
+    let hex = ''
+    for (let i = 0; i < raw.length; i++) {
+      hex += raw.charCodeAt(i).toString(16).padStart(2, '0')
+    }
+    return hex
+  } catch {
+    return b64
+  }
+}
 
 onMounted(async () => {
   try {
@@ -76,15 +89,15 @@ onMounted(async () => {
     if (fileInfo.sha256 || build.sha256) {
       checksumLabel.value = 'SHA-256'
       checksum.value = fileInfo.sha256 || build.sha256
+    } else if (build.payload && build.payload[0] && build.payload[0].FILE_HASH) {
+      checksumLabel.value = 'SHA-256'
+      checksum.value = base64ToHex(build.payload[0].FILE_HASH)
+    } else if (fileInfo.id || build.id) {
+      checksumLabel.value = 'SHA-256'
+      checksum.value = fileInfo.id || build.id
     } else if (fileInfo.md5 || build.md5) {
       checksumLabel.value = 'MD5'
       checksum.value = fileInfo.md5 || build.md5
-    } else if (build.payload && build.payload[0] && build.payload[0].FILE_HASH) {
-      checksumLabel.value = 'File Hash'
-      checksum.value = build.payload[0].FILE_HASH
-    } else if (fileInfo.id || build.id) {
-      checksumLabel.value = 'Build ID'
-      checksum.value = fileInfo.id || build.id
     }
 
     filename.value = fileInfo.filename || 'Unknown'
@@ -165,7 +178,7 @@ async function toggleChangelog() {
 
     <template v-else>
       <div class="live-rom-card-info-container">
-        <div class="live-rom-card-info-col" style="flex: 2; min-width: 200px;">
+        <div class="live-rom-card-info-col" style="flex: 2; min-width: 220px;">
           <span class="live-rom-card-label">Latest Build</span>
           <span class="live-rom-card-filename">{{ filename }}</span>
         </div>
@@ -181,17 +194,21 @@ async function toggleChangelog() {
           <span class="live-rom-card-label">Build Date</span>
           <span class="live-rom-card-value">{{ buildDate }}</span>
         </div>
-        <div v-if="checksum" class="live-rom-card-info-col">
+      </div>
+
+      <div v-if="checksum" class="live-rom-card-checksum-row">
+        <div class="live-rom-card-label-row">
           <span class="live-rom-card-label">{{ checksumLabel }}</span>
-          <button
-            class="checksum-copy-btn"
-            type="button"
-            title="Click to copy"
-            @click="copyChecksum"
-          >
-            <span>{{ copiedChecksum ? 'Copied!' : checksum }}</span>
-          </button>
+          <span v-if="copiedChecksum" class="checksum-copied-badge">Copied!</span>
         </div>
+        <button
+          class="checksum-copy-btn"
+          type="button"
+          title="Click to copy"
+          @click="copyChecksum"
+        >
+          <span>{{ checksum }}</span>
+        </button>
       </div>
 
       <div class="live-rom-card-actions">
