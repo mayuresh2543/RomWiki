@@ -11,9 +11,9 @@ Select your device to view hardware specifications, download build packages, or 
     <div class="rom-device-card__name">Redmi Note 12 5G / POCO X5 5G</div>
     <div class="rom-device-card__roms">
       <span class="rom-device-card__rom-pill">LineageOS 24.0 (A17)</span>
+      <span class="rom-device-card__rom-pill">Infinity-X (A17 Official)</span>
       <span class="rom-device-card__rom-pill">LineageOS 22.2 (A15)</span>
       <span class="rom-device-card__rom-pill">YAAP (A17)</span>
-      <span class="rom-device-card__rom-pill">Infinity-X (A17 Official)</span>
     </div>
     <div class="rom-device-card__links">
       <a href="/RomWiki/stone" class="changelog-btn alt">Device Info</a>
