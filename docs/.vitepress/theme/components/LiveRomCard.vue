@@ -9,6 +9,7 @@ const props = defineProps<{
   gappsType?: 'vanilla' | 'gapps'
   jsonUrl: string
   changelogUrl?: string
+  downloadUrl?: string
   installUrl: string
   fallbackDlUrl?: string
   hasBoot?: boolean
@@ -80,7 +81,7 @@ onMounted(async () => {
     }
     version.value = parsedVersion || 'N/A'
 
-    const rawDatetime = build.datetime || fileInfo.datetime
+    const rawDatetime = build.datetime || fileInfo.datetime || build.timestamp || fileInfo.timestamp
     if (rawDatetime && !Number.isNaN(Number(rawDatetime))) {
       const ts = Number(rawDatetime)
       buildDate.value = new Date(ts < 1e12 ? ts * 1000 : ts).toISOString().slice(0, 10)
@@ -102,7 +103,11 @@ onMounted(async () => {
 
     filename.value = fileInfo.filename || 'Unknown'
     downloadUrl.value =
-      fileInfo.url || (props.fallbackDlUrl && fileInfo.filename ? props.fallbackDlUrl + fileInfo.filename : '')
+      props.downloadUrl ||
+      fileInfo.url ||
+      fileInfo.download ||
+      build.download ||
+      (props.fallbackDlUrl && fileInfo.filename ? props.fallbackDlUrl + fileInfo.filename : '')
     bootUrl.value = downloadUrl.value
       ? downloadUrl.value.substring(0, downloadUrl.value.lastIndexOf('/') + 1) + 'boot.img'
       : ''

@@ -297,7 +297,7 @@ pre {
 /* Device Overview Grid */
 .rom-device-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
   margin: 1.5rem 0 2rem;
 }
@@ -309,49 +309,50 @@ pre {
   padding: 1.35rem;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .rom-device-card:hover {
   border-color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
 }
 
 .rom-device-card__header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.65rem;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .rom-device-card__codename {
   font-family: var(--vp-font-family-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--vp-c-brand-1);
   font-weight: 600;
+  margin-top: 0.15rem;
 }
 
 .rom-badge {
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.15rem 0.6rem;
+  padding: 0.15rem 0.65rem;
   border-radius: 9999px;
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+  white-space: nowrap;
 }
 
 .rom-device-card__name {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
-  margin-bottom: 0.75rem;
 }
 
 .rom-device-card__roms {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .rom-device-card__rom-pill {
@@ -364,9 +365,35 @@ pre {
   border-radius: 6px;
 }
 
+.rom-device-card__specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 0 1rem;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.rom-device-card__spec {
+  display: flex;
+  flex-direction: column;
+}
+
+.rom-device-card__spec-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vp-c-text-2);
+  font-weight: 600;
+}
+
+.rom-device-card__spec-value {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
 .rom-device-card__links {
   display: flex;
-  gap: 0.5rem;
-  margin-top: auto;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
