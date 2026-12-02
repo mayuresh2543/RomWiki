@@ -74,6 +74,53 @@ pre {
   border-radius: 9999px;
 }
 
+.live-rom-card-gapps {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.live-rom-card-gapps.gapps-included {
+  color: #16a34a;
+  background: rgba(22, 163, 74, 0.14);
+}
+
+:root.dark .live-rom-card-gapps.gapps-included {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.14);
+}
+
+.live-rom-card-gapps.gapps-vanilla {
+  color: #b45309;
+  background: rgba(217, 119, 6, 0.14);
+}
+
+:root.dark .live-rom-card-gapps.gapps-vanilla {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.checksum-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.checksum-copy-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
 .live-rom-card-info-container {
   display: flex;
   align-items: flex-start;

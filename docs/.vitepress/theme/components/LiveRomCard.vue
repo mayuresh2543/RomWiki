@@ -6,6 +6,7 @@ import { marked } from 'marked'
 const props = defineProps<{
   title: string
   subtitle?: string
+  gappsType?: 'vanilla' | 'gapps'
   jsonUrl: string
   changelogUrl?: string
   installUrl: string
@@ -18,6 +19,10 @@ const errorMsg = ref('')
 const filename = ref('Unknown')
 const sizeMB = ref('Unknown')
 const version = ref('N/A')
+const buildDate = ref('')
+const checksum = ref('')
+const checksumLabel = ref('Checksum')
+const copiedChecksum = ref(false)
 const downloadUrl = ref('')
 const bootUrl = ref('')
 
@@ -30,6 +35,13 @@ const isLineage = computed(() => {
 })
 
 const resolvedInstallUrl = computed(() => withBase(props.installUrl))
+
+const shortChecksum = computed(() => {
+  if (!checksum.value) return ''
+  return checksum.value.length > 16
+    ? `${checksum.value.slice(0, 8)}…${checksum.value.slice(-8)}`
+    : checksum.value
+})
 
 onMounted(async () => {
   try {
@@ -61,6 +73,24 @@ onMounted(async () => {
       }
     }
     version.value = parsedVersion || 'N/A'
+
+    const rawDatetime = build.datetime || fileInfo.datetime
+    if (rawDatetime && !Number.isNaN(Number(rawDatetime))) {
+      const ts = Number(rawDatetime)
+      buildDate.value = new Date(ts < 1e12 ? ts * 1000 : ts).toISOString().slice(0, 10)
+    }
+
+    if (fileInfo.sha256 || build.sha256) {
+      checksumLabel.value = 'SHA-256'
+      checksum.value = fileInfo.sha256 || build.sha256
+    } else if (fileInfo.md5 || build.md5) {
+      checksumLabel.value = 'MD5'
+      checksum.value = fileInfo.md5 || build.md5
+    } else if (fileInfo.id || build.id) {
+      checksumLabel.value = 'Build ID'
+      checksum.value = fileInfo.id || build.id
+    }
+
     filename.value = fileInfo.filename || 'Unknown'
     downloadUrl.value =
       fileInfo.url || (props.fallbackDlUrl && fileInfo.filename ? props.fallbackDlUrl + fileInfo.filename : '')
@@ -73,6 +103,19 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+async function copyChecksum() {
+  if (!checksum.value) return
+  try {
+    await navigator.clipboard.writeText(checksum.value)
+    copiedChecksum.value = true
+    setTimeout(() => {
+      copiedChecksum.value = false
+    }, 2000)
+  } catch {
+    // Ignore clipboard errors in unsupported contexts
+  }
+}
 
 async function toggleChangelog() {
   if (showChangelog.value) {
@@ -101,6 +144,8 @@ async function toggleChangelog() {
     <div class="live-rom-card-header">
       <span class="live-rom-card-title">{{ title }}</span>
       <span v-if="subtitle" class="live-rom-card-subtitle">{{ subtitle }}</span>
+      <span v-if="gappsType === 'gapps'" class="live-rom-card-gapps gapps-included">GApps Included</span>
+      <span v-else-if="gappsType === 'vanilla'" class="live-rom-card-gapps gapps-vanilla">Vanilla</span>
       <div v-if="loading" class="live-rom-card-loader"></div>
     </div>
 
@@ -135,6 +180,21 @@ async function toggleChangelog() {
         <div class="live-rom-card-info-col">
           <span class="live-rom-card-label">Version</span>
           <span class="live-rom-card-value">{{ version }}</span>
+        </div>
+        <div v-if="buildDate" class="live-rom-card-info-col">
+          <span class="live-rom-card-label">Build Date</span>
+          <span class="live-rom-card-value">{{ buildDate }}</span>
+        </div>
+        <div v-if="checksum" class="live-rom-card-info-col">
+          <span class="live-rom-card-label">{{ checksumLabel }}</span>
+          <button
+            class="checksum-copy-btn"
+            type="button"
+            :title="checksum"
+            @click="copyChecksum"
+          >
+            <span>{{ copiedChecksum ? 'Copied!' : shortChecksum }}</span>
+          </button>
         </div>
       </div>
 
